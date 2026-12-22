@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-%%CSP%%'; style-src 'sha256-%%STILCSP%%'; font-src data:; img-src data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex">
+<meta name="description" content="Rechnet lokal nach, ob Heizkörper und Heizflächen über das Rohrnetz genug Wärme bekommen.">
+<title>Heizungsprüfer · Energieausweisfabrik</title>
+<link rel="icon" href="data:image/svg+xml;base64,%%FAV%%">
+<style>%%CSS%%</style>
+</head>
+<body>
+<a class="skip" href="#befund">Zum Prüfergebnis</a>
+<header class="kopf">
+<div class="breite kopfinnen">
+    <div class="logo hell">%%HELL%%</div><div class="logo dunkel">%%DUNKEL%%</div>
+    <div class="titel"><h1>Heizungsprüfer</h1><span id="herkunft">Interne Gegenrechnung</span></div>
+    <div id="werkzeuge" class="aktionen"></div>
+</div>
+</header>
+<noscript>Für die lokale Rechnung muss JavaScript aktiviert sein.</noscript>
+<main class="breite">
+<output id="hinweis" aria-live="polite"></output>
+<div class="anordnung">
+<aside id="eingabe" tabindex="-1" aria-label="Anlage bearbeiten">
+  <a class="sprung" id="kurz" href="#befund">Zum Ergebnis</a>
+  <h2 class="nur-vorlesen">Anlage bearbeiten</h2>
+  <section id="auswahl"></section>
+  <nav class="tabs eingabetabs" id="eingabetabs" aria-label="Eingaben"></nav>
+  <div id="formular"></div>
+  <div id="bearbeiten" class="aktionen"></div>
+</aside>
+<section id="befund" tabindex="-1" aria-label="Prüfergebnis">
+   <a class="sprung" href="#eingabe">Zur Eingabe</a>
+   <div id="ergebniskopf"></div>
+   <nav id="ansichten" class="tabs" aria-label="Ergebnisse"></nav>
+   <div id="anzeige"></div>
+</section>
+</div>
+<div id="druck" class="druck"></div>
+</main>
+<footer class="breite"><span>Lokale Berechnung · Stand %%STAND%%</span><span>Keine Freigabe für Montage oder Einstellung</span></footer>
+<input id="datei" type="file" accept=".json,.eafb" aria-label="Lokale Anlagendatei" hidden>
+<input id="armaturen" type="file" accept=".json" aria-label="Interner Ventilkatalog" hidden>
+<input id="produkte" type="file" accept=".json" aria-label="Interner Produktkatalog" hidden>
+<dialog id="dialog" aria-labelledby="dialogtitel">
+  <div class="zwischen"><h2 id="dialogtitel">Datei</h2><button id="schliessen" type="button">Schließen</button></div>
+  <div id="dialoginhalt"></div>
+  <div id="dialogfehler" role="alert"></div>
+</dialog>
+<!-- Interne Kataloge -->
+<script>%%JS%%</script>
+</body>
+</html>

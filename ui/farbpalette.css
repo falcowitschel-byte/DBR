@@ -1,0 +1,132 @@
+/* Energieausweisfabrik – Farbpalette, synchronisiert mit BGW · EFD · EAF (Stand 17.10.2026, Entwurf, nicht live; überarbeitet nach CI-Audit 17.10.2026).
+   Quelle: energieausweisfabrik/crates/cad-oberflaeche/web/palette.css (einzige Farbquelle).
+   Hell = BGW-Lightmode, Dunkel = EFD-Darkmode; nur die Markenfarbe ist je Firma eigen.
+   Website: nur hell und dunkel. Matrix und die drei Hochkontrast-Paletten sind exklusiv für das CAD (cad-paletten.css). */
+
+:root {
+  /* Marke */
+  --brand-primary: #118568;        /* Petrol – Hauptknöpfe, aktive Navigation, Akzentlinien */
+  --brand-primary-hover: #007357;  /* Petrol Hover – Hover und gedrückter Zustand der Knöpfe */
+  --brand-primary-text: #006E55;   /* Petrol Text – Links und farbiger Text auf Seite, Band und Karte */
+  --brand-on-primary: #FFFFFF;     /* Auf Petrol – Schrift und Icons auf Petrol-Knöpfen */
+  --brand-primary-soft: #EAF3EF;   /* Petrol zart – Hinweisflächen, gewählte Karte, Markierung */
+  --verbrauch-primary: var(--brand-primary); /* Verbrauch – Verbrauchsausweis, heute gleich Marke (reserviert) */
+  --bedarf-primary: var(--brand-primary); /* Bedarf – Bedarfsausweis und 3D-Erfassung, heute gleich Marke (reserviert) */
+  /* Flächen */
+  --site-page-bg: #FFFFFF;         /* Seite – Seitenhintergrund und Seitenkopf */
+  --site-band-bg: #FAFAFA;         /* Band – Abwechselnde Abschnitte, Hinweiskästen */
+  --site-deep-bg: #F2F2F2;         /* Fläche tief – Abgesetzte Bereiche, Tabellenköpfe */
+  --site-card-bg: #FFFFFF;         /* Karte – Karten, Formulare, Menüs */
+  --site-card-hover-bg: #FAFAFA;   /* Karte Hover – Hover auf Karten und Listenzeilen */
+  --site-footer-bg: #191919;       /* Footer – Footer und dunkles Band, in beiden Modi */
+  /* Rahmen */
+  --site-divider: #EBEBEB;         /* Rahmen weich – Trennlinien in Listen und Tabellen */
+  --site-card-border: #E0E0E0;     /* Rahmen – Kartenrand, Linie unter dem Seitenkopf */
+  --site-field-border: #8A8A8A;    /* Rahmen stark – Eingabefelder und Checkboxen, mindestens 3:1 */
+  --site-focus-ring: #118568;      /* Fokus – Fokus: Rahmen wird Petrol, kein Schein */
+  /* Text */
+  --site-text: #1A1A1A;            /* Text – Überschriften, Navigation, kurze Texte */
+  --site-body-text: #3D3D3D;       /* Fließtext – Lange Absätze und Beschreibungen */
+  --site-secondary-text: #5A5A5A;  /* Text schwach – Nebeninfos, Hinweise unter Feldern */
+  --site-label-text: #5A5A5A;      /* Label – Überzeilen, Labels, Metadaten */
+  --site-faint-text: #6B6B6B;      /* Text sehr schwach – Platzhalter und Fußnoten */
+  --site-footer-text: #E8E6E1;     /* Footer-Text – Text und Links im Footer */
+  --site-footer-muted: #B4B2AC;    /* Footer gedämpft – Nebeninfos im Footer */
+  /* Zustände */
+  --site-error: #B3261E;           /* Fehler – Fehlertext und Feldrand, immer mit Text */
+  --site-warning: #8A5300;         /* Warnung – Warnhinweise, immer mit Icon und Text */
+  --site-success: #047857;         /* Erfolg – Bestätigungen, immer mit Häkchen und Text */
+  /* Energieskala */
+  --scale-a-plus: #3BA35A;         /* Klasse A+ – Logo-Skala und Klassenanzeige */
+  --scale-a: #6EB14F;              /* Klasse A – Logo-Skala und Klassenanzeige */
+  --scale-b: #97BF3E;              /* Klasse B – Logo-Skala und Klassenanzeige */
+  --scale-c: #C4C63F;              /* Klasse C – Logo-Skala und Klassenanzeige */
+  --scale-d: #EECC40;              /* Klasse D – Logo-Skala und Klassenanzeige */
+  --scale-e: #F4AD33;              /* Klasse E – Logo-Skala und Klassenanzeige */
+  --scale-f: #F68C26;              /* Klasse F – Logo-Skala und Klassenanzeige */
+  --scale-g: #E96A2F;              /* Klasse G – Logo-Skala und Klassenanzeige */
+  --scale-h: #DA4433;              /* Klasse H – Logo-Skala und Klassenanzeige */
+  --scale-on: #1F1F1F;             /* Schrift auf Skala – Klassenbuchstaben auf den Feldern, fett */
+  /* Logo */
+  --logo-house: #118568;           /* Logo Haus – Haus und Zeiger im eingebetteten Logo */
+  --logo-text: #1F1F1F;            /* Logo Schrift – Schriftzug im eingebetteten Logo */
+  /* Bestehende Rollen der Startseite */
+  --site-card-accent: var(--brand-primary); /* Akzentlinie der Einstiegskarte */
+  --site-header-bg: var(--site-page-bg); /* heller Seitenkopf wie im Entwurf */
+  --site-header-rule: var(--site-card-border); /* Linie unter dem Seitenkopf */
+  --site-header-subtitle: var(--site-secondary-text); /* Unterzeile im Kopf */
+  --site-header-text: var(--site-text); /* Navigation */
+  --site-login-bg: var(--brand-primary); /* Anmeldeknopf */
+  --site-login-border: var(--brand-primary); /* Anmeldeknopf Rand */
+  --site-login-hover-bg: var(--brand-primary-hover); /* Anmeldeknopf Hover */
+  --site-login-text: var(--brand-on-primary); /* Anmeldeknopf Schrift */
+  --site-note-accent: var(--brand-primary); /* Hinweiskasten Akzent */
+  --site-note-bg: var(--site-band-bg); /* Hinweiskasten Fläche */
+  --site-note-border: var(--site-card-border); /* Hinweiskasten Rand */
+  --site-skip-bg: var(--site-card-bg); /* Sprunglink Fläche */
+  --site-skip-border: var(--site-focus-ring); /* Sprunglink Rand */
+  --site-skip-text: var(--site-text); /* Sprunglink Schrift */
+  --site-wordmark-accent: var(--site-secondary-text); /* Text-Wortmarke, entfällt mit Logo-SVG */
+}
+
+:root[data-theme="dark"] {
+  /* Marke */
+  --brand-primary: #6CD5B3;
+  --brand-primary-hover: #7DE6C3;
+  --brand-primary-text: #6CD5B3;
+  --brand-on-primary: #1F1F1F;
+  --brand-primary-soft: #2C3834;
+  /* Flächen */
+  --site-page-bg: #1F1F1F;
+  --site-band-bg: #232323;
+  --site-deep-bg: #191919;
+  --site-card-bg: #272727;
+  --site-card-hover-bg: #2D2D2D;
+  /* Rahmen */
+  --site-divider: #2E2E2E;
+  --site-card-border: #3A3A3A;
+  --site-field-border: #77746D;
+  --site-focus-ring: #6CD5B3;
+  /* Text */
+  --site-text: #E8E6E1;
+  --site-body-text: #B4B2AC;
+  --site-secondary-text: #9A9893;
+  --site-label-text: #9A9893;
+  --site-faint-text: #9A9893;
+  /* Zustände */
+  --site-error: #FF8585;
+  --site-warning: #FFB45F;
+  --site-success: #57C79B;
+  /* Logo */
+  --logo-house: #6CD5B3;
+  --logo-text: #E8E6E1;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --brand-primary: #6CD5B3;
+    --brand-primary-hover: #7DE6C3;
+    --brand-primary-text: #6CD5B3;
+    --brand-on-primary: #1F1F1F;
+    --brand-primary-soft: #2C3834;
+    --site-page-bg: #1F1F1F;
+    --site-band-bg: #232323;
+    --site-deep-bg: #191919;
+    --site-card-bg: #272727;
+    --site-card-hover-bg: #2D2D2D;
+    --site-divider: #2E2E2E;
+    --site-card-border: #3A3A3A;
+    --site-field-border: #77746D;
+    --site-focus-ring: #6CD5B3;
+    --site-text: #E8E6E1;
+    --site-body-text: #B4B2AC;
+    --site-secondary-text: #9A9893;
+    --site-label-text: #9A9893;
+    --site-faint-text: #9A9893;
+    --site-error: #FF8585;
+    --site-warning: #FFB45F;
+    --site-success: #57C79B;
+    --logo-house: #6CD5B3;
+    --logo-text: #E8E6E1;
+  }
+}

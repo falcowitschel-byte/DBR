@@ -1,0 +1,19 @@
+{
+  "name": "efd-dbr-validator",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Unabhängiger Heizungsprüfer zur Gegenrechnung für EAF und CAB",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "node bau_ui.cjs",
+    "test": "npm run build && node --test tests/*.test.mjs",
+    "test:browser": "npm run build && node tests/browser.cjs"
+  },
+  "devDependencies": {
+    "memfs": "3.4.12",
+    "playwright-core": "1.50.1",
+    "webpack": "5.105.4"
+  }
+}
