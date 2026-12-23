@@ -4,7 +4,7 @@
   "private": true,
   "description": "Unabhängiger Heizungsprüfer zur Gegenrechnung für EAF und CAB",
   "engines": {
-    "node": ">=22"
+    "node": ">=24"
   },
   "scripts": {
     "build": "node bau_ui.cjs",

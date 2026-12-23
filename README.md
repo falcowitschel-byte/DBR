@@ -4,14 +4,18 @@ Eigenständiger Heizungsprüfer für Vergleichsrechnungen bei der Entwicklung vo
 
 ## Start
 
-Node.js 22 und npm verwenden. Im Stammverzeichnis ausführen.
+Ohne Installation: Auf GitHub „Code“ und „Download ZIP“ wählen, das ZIP entpacken und `Heizungspruefer.html` im Browser öffnen. Die Anwendung rechnet lokal und braucht kein Internet. Für den Einstieg das Beispiel „Bad mit RTL und Heizkörper“ auswählen.
+
+## Selbst bauen
+
+Node.js 24 oder neuer und npm verwenden. Python wird nicht benötigt. Unter Windows die Eingabeaufforderung (cmd) nutzen, die PowerShell kennt die Umleitung mit `<` nicht. Im Stammverzeichnis ausführen:
 
 ```sh
 npm ci --ignore-scripts
 npm run build
 ```
 
-Die erzeugte Datei `Heizungspruefer.html` lokal öffnen. Für den Einstieg das Beispiel „Bad mit RTL und Heizkörper“ auswählen. Die HTML-Datei wird beim Bau neu erzeugt und bleibt außerhalb der Versionsverwaltung.
+`Heizungspruefer.html` wird dabei neu erzeugt. `node bau_ui.cjs --check` prüft, ob die Datei zum Quellstand passt.
 
 ## Gegenrechnung
 
@@ -33,4 +37,4 @@ Eigene Netze verwenden `eaf.dbr.rohrnetz/1`. Der CAB-Adapter liest `efd.gebaeude
 
 ## Umfang
 
-Diese private Ausgabe enthält den Heizungsprüfer, eigene Rechenbeispiele und Tests. Rust-Desktopprogramm, DanBasic-Import, Herstellerkataloge, Projektdateien und interne Prüfläufe bleiben beim lokalen Prüfplatz. Für den Browserbau dienen Systemschriften und ein eigenes Heizkörpersymbol. Keine automatische Übernahme von Ergebnissen in EAF oder CAB.
+Diese Ausgabe enthält den Heizungsprüfer, eigene Rechenbeispiele und Tests. Rust-Desktopprogramm, DanBasic-Import, Herstellerkataloge, Projektdateien und interne Prüfläufe bleiben beim lokalen Prüfplatz. Für den Browserbau dienen Systemschriften und ein eigenes Heizkörpersymbol. Keine automatische Übernahme von Ergebnissen in EAF oder CAB.

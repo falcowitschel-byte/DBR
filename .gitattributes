@@ -1,0 +1,2 @@
+# Einheitliche Zeilenenden. Mit CRLF passt die CSP-Prüfsumme der gebauten HTML-Datei nicht, der Browser blockiert sie.
+* text=auto eol=lf
