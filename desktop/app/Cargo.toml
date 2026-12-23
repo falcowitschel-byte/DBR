@@ -1,0 +1,26 @@
+[package]
+name = "danbasic8"
+version.workspace = true
+edition.workspace = true
+description = "Standalone Rust reconstruction of the DanBasic 8 project viewer and heating-load workspace"
+
+[lib]
+name = "danbasic8"
+path = "src/lib.rs"
+
+[[bin]]
+name = "danbasic8"
+path = "src/main.rs"
+
+[features]
+default = ["desktop"]
+desktop = ["dep:eframe"]
+
+[dependencies]
+anyhow = "1.0"
+clap = { version = "4.5", features = ["derive"] }
+encoding_rs = "0.8"
+rusqlite = { version = "0.44.0", features = ["bundled"] }
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+eframe = { version = "0.31.1", optional = true, default-features = false, features = ["default_fonts", "glow"] }

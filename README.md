@@ -1,91 +1,74 @@
-# DBR · Heizungsprüfer
+# DBR · Heizungsplanung und Projektprüfung
 
-## [⬇ Heizungsprüfer herunterladen (ZIP)](https://github.com/falcowitschel-byte/DBR/releases/latest/download/Heizungspruefer.zip)
+## [⬇ DBR für Windows herunterladen (ZIP, 64 Bit)](https://github.com/falcowitschel-byte/DBR/releases/latest/download/DBR-Windows-x64.zip)
 
-**Für die Nutzung genügt ein Browser.** Das ZIP enthält eine einzige Datei. Du brauchst weder ein GitHub-Konto noch KI, Node.js oder eine Installation. Nach dem Download funktioniert die Anwendung auch ohne Internet.
+Mit DBR legst du Gebäude und Räume an, berechnest Heizlasten, planst Heizflächen und Rohrnetze und prüfst vorhandene Projekte. Das Windows-Paket enthält den Projekteditor, den Validator, die Kommandozeile, eine Anleitung und den eigenständigen Heizungsprüfer für den Browser.
 
-Der Heizungsprüfer zeigt, ob Heizkörper und Heizflächen über das Rohrnetz genug Wärme für jeden Raum bekommen. Du kannst zum Beispiel prüfen, was bei einer niedrigeren Vorlauftemperatur passiert und in welchem Raum zuerst Leistung fehlt.
+### Start in drei Schritten
 
-## Herunterladen und starten
+1. Lade **DBR-Windows-x64.zip** über den Link oben herunter. Du brauchst weder ein GitHub-Konto noch KI oder eine Entwicklungsumgebung.
+2. Öffne den Ordner **Downloads**. Klicke mit der rechten Maustaste auf die ZIP-Datei und wähle **Alle extrahieren… → Extrahieren**.
+3. Doppelklicke im entpackten Ordner auf **dbr.exe** und wähle **Neues Projekt**. Wenn Windows die Dateiendungen ausblendet, heißt die Anwendung **dbr**.
 
-1. Klicke oben auf **Heizungsprüfer herunterladen (ZIP)**. Öffne anschließend auf deinem Rechner den Ordner **Downloads**.
-2. Entpacke die Datei passend zu deinem Betriebssystem.
-   - **Windows** · Klicke mit der rechten Maustaste auf `Heizungspruefer.zip`, wähle **Alle extrahieren…** und dann **Extrahieren**.
-   - **macOS** · Entpacke die ZIP-Datei per Doppelklick, falls der Browser das noch nicht erledigt hat.
-   - **Linux** · Wähle im Dateimanager **Hier entpacken** oder die entsprechende Entpackfunktion.
-3. Öffne die entpackte Datei **`Heizungspruefer.html`** per Doppelklick. Falls ein Textprogramm startet, wähle per Rechtsklick **Öffnen mit** und einen aktuellen Browser mit aktiviertem JavaScript.
-4. Das Beispiel **Bad mit RTL und Heizkörper** öffnet sich automatisch. Für den nächsten Start genügt ein Doppelklick auf dieselbe HTML-Datei.
+**Was ist eine .dbr-Datei?** Das ist dein gespeichertes Projekt. Du erstellst es in DBR mit **Speichern unter** und öffnest es später mit **Projekt öffnen**. Du brauchst keine Beispieldatei für den Start.
 
-Auf der [Downloadseite mit allen Versionen](https://github.com/falcowitschel-byte/DBR/releases) findest du das Programm unter **Assets → Heizungspruefer.zip**. Die zusätzlichen Archive „Source code“ und „Code → Download ZIP“ enthalten den Quellcode des Projekts.
+![Startfenster von DBR mit den Schaltflächen Neues Projekt, Projekt öffnen und DanBasic importieren](bilder/start.png)
 
-## In einer Minute ausprobieren
+**„Die Kataloge fehlen“** kann beim ersten Start erscheinen. Du kannst trotzdem eigene Projekte anlegen und Leistungen von Hand erfassen. Für die kataloggestützte Auswahl und die vollständige Prüfung von DanBasic-Projekten brauchst du eigene lokale Daten. Über **Katalogordner wählen** gibst du den Ordner mit `DB8vdi.db3` und `db8sta.db3` an. Das Paket enthält keine Katalogdatenbanken, DanBasic-Originalprogramme oder Projektdateien. **Beispielprojekt** sucht ein vorhandenes Beispiel auf deinem Rechner.
 
-Öffne im Startbeispiel unter **Versorgung** den Reiter **Varianten**. Lass **Abgeglichen**, den Raum **Bad** und **Vorlauf in °C** ausgewählt. Die Tabelle zeigt bereits mehrere Rechnungen. Für eigene Werte gib unter **Prüfwerte** zum Beispiel `35 42 45` ein und klicke auf **Vergleichen**.
+## Mein erstes Projekt
 
-| Vorlauf | Nutzwärme im Bad | Im Bad fehlen | Gesamtnetz |
-| --- | ---: | ---: | --- |
-| 35 °C | 618 W | 389 W | Last fehlt |
-| 42 °C | 1.007 W | 0 W | Last fehlt |
-| 45 °C | 1.007 W | 0 W | Prüfen |
+1. Unter **Projekt und Gebäude** den Projektnamen, das Gebäude und die Auslegungsaußentemperatur eintragen. Prüfe die Temperatur für den Standort selbst.
+2. **Raum anlegen** wählen, Maße und Raumtemperatur eingeben. Eine vorhandene Heizlast kannst du vorgeben. Für die Berechnung in DBR wählst du das Verfahren und erfasst die Bauteile.
+3. Unter **Heizflächen** die Heizkörper oder Flächenheizungen hinzufügen. Dann unter **Hydraulik** die Anschlüsse und Leitungen prüfen.
+4. Mit **Strg+S** als `.dbr` speichern. Mit **Strg+E** einen HTML-Bericht erstellen und bei Bedarf über den Browser als PDF ausgeben.
 
-Bei 42 °C bekommt das Bad genug Wärme. Im zweiten Raum fehlt noch Leistung. Wähle **Wohnen**, um den Unterschied zu sehen. Bei 45 °C ist die Last in beiden Räumen gedeckt, aber es gibt noch Prüfpunkte. Die Werte gelten für dieses Beispiel.
+![Projekteditor mit Gebäudedaten, Heizlastnachweis, Verbund, Kreisen und Netzplanung](bilder/neu.png)
 
-## Eine eigene Anlage eingeben
+## Funktionen und Prüfregeln
 
-In der Auswahl findest du zwölf Rechenbeispiele und **Neue Anlage anlegen**. Für eine eigene Rechnung brauchst du die Heizlast jedes Raums aus einer separaten Berechnung oder Aufnahme.
-
-| Eingabe | Was du einträgst |
+| Aufgabe | Möglichkeiten |
 | --- | --- |
-| **System** | Vorlauf, maximal möglichen Vorlauf, Wärmekapazität und Druckquelle mit festem Differenzdruck oder Pumpenkennlinie |
-| **Räume** | Raumtemperaturen, Heizlasten und Herkunft der Werte |
-| **Rohre** | Leitungsabschnitte, Längen, Innendurchmesser und Widerstände, bei Bedarf eigene Daten für den Rücklauf |
-| **Kreise** | Zuordnung zu Räumen und Leitungen, Heizflächen, Lastanteile, Ventile und Betriebsgrenzen |
+| Projekte erstellen | Gebäude, Nutzungseinheiten, Lüftungszonen, Räume, Bauteile und Heizflächen erfassen. Ältere DBR-Projekte als Kopie im Format `dbr.plan/5` speichern. |
+| Heizlast berechnen | Überschlag, vereinfachtes und detailliertes Raumverfahren, Heizlastnachweis und Gegenprüfung. Eine manuelle Lastvorgabe hat Vorrang. |
+| Heizflächen auslegen | Heizkörper sowie Boden-, Wand- und Deckenheizungen erfassen, Restlast ermitteln und mit lokalen Katalogen passende Heizkörper suchen. |
+| Hydraulik planen | Zweirohrnetze, Tichelmann, Maschen, Einrohrringe, Mischkreise, Ventile und Pumpen untersuchen. |
+| Betriebsfälle vergleichen | Teillast und Tagesverlauf sowie Verbünde mit mehreren Pumpen, Wärmeerzeugern und Rückschlagklappen berechnen. |
+| Projekte prüfen | Eine eigene `ddb8.db3` über **Projekt öffnen** prüfen. Hinweise zu Unterdeckung, Ventilgröße, unerreichbarer Last und Abweichungen je Raum auswerten. |
+| Projekte übernehmen | **DanBasic importieren** erstellt einen bearbeitbaren Entwurf. Raumlasten, Maße, Temperaturen, Ventile und Katalogzuordnungen anschließend prüfen. |
+| Automatisieren | `dbr-cli.exe --help` listet die Befehle auf. `dbr-cli.exe pruefen "Projekt\ddb8.db3"` startet die fachliche Prüfung. `dbr-cli.exe mcp` startet die optionale MCP-Schnittstelle über die Standardein- und -ausgabe. |
 
-Du kannst Heizkörper mit Fußboden-, Wand- und Deckenheizungen kombinieren. Für Einrohrringe lassen sich Stationen, Teilströme und Bypässe abbilden. Ein RTL ist ein Rücklauftemperaturbegrenzer. Im Bad-Beispiel arbeitet er zusammen mit einem Heizkörper.
+[Ausführliche Anleitung mit Rechenverfahren, Eingabegrenzen und Fehlermeldungen](BEDIENUNG.md)
 
-Mit **Zurück** und **Wiederholen** kannst du Änderungen durchgehen. Unter **Varianten → Stand merken** hältst du den aktuellen Zustand für einen Vorher-nachher-Vergleich fest. Speichere die Eingaben zusätzlich als Datei, bevor du das Fenster schließt.
+DBR ist ein unabhängiges Fachprogramm. Die Ergebnisse hängen vom gewählten Modell und den Eingaben ab. Die Summe der Raumlasten entspricht nicht automatisch der Gebäudeheizlast. Ein übereinstimmender Vergleichswert allein belegt keine vollständige Normprüfung. Die fachliche Abnahme der Gesamtanlage steht aus. Projektdateien enthalten Klartext und sollten geschützt gespeichert werden.
 
-## Ergebnisse und Prüfregeln
+## Heizungsprüfer im Browser
 
-- **Abgeglichen** begrenzt regelbare Verbraucher auf die benötigte Leistung, soweit der verfügbare Druck ausreicht. Bei **Offen** öffnen die Abgleichventile. Rücklaufbegrenzer, Ringvorgaben und Durchflussgrenzen bleiben wirksam.
-- **Räume** zeigt die gedeckte und fehlende Leistung. Unter **Leitungsweg** und **Heizflächen** kannst du Druckverluste, Massenströme und Temperaturen nachvollziehen. Prüfe bei einer Unterversorgung auch die Hinweise zu Heizfläche, Leitungsweg und Ventilen.
-- **Varianten** berechnet für jeden Prüfwert das gesamte Netz neu. Je nach Anlage kannst du Vorlauf, Differenzdruck, Rohrinnendurchmesser oder Ringmassenstrom verändern.
-- **Quellen** zeigt Rechengrundlagen und die hinterlegten Belege zur Anlage.
+[Heizungsprüfer separat herunterladen (ZIP)](https://github.com/falcowitschel-byte/DBR/releases/latest/download/Heizungspruefer.zip) · [Anleitung und zwölf Beispiele](HEIZUNGSPRUEFER.md)
 
-| Meldung | Bedeutung |
-| --- | --- |
-| **Rechnung offen** | Eine Eingabe fehlt oder ist unplausibel. Korrigiere zuerst das angezeigte Feld. |
-| **Einsatzgrenze überschritten** | Mindestens eine Prüfung sperrt die Bewertung. Lies die Meldung am betroffenen Bauteil. |
-| **… W fehlen** | Mindestens ein Raum erreicht seine Heizlast nicht. |
-| **Last gedeckt, Prüfung offen** | Die Leistung reicht rechnerisch aus. Es bleiben Abweichungen oder offene Prüfpunkte. |
-| **Last rechnerisch gedeckt** | Die eingegebene Last wird in diesem Betriebszustand gedeckt. |
+Für eine schnelle Gegenrechnung mit bekannten Raumheizlasten entpackst du das ZIP und öffnest **Heizungspruefer.html**. Die Anwendung läuft offline. Für das Erstellen und Bearbeiten von `.dbr`-Projekten verwendest du die Windows-Anwendung.
 
-### Rechengrundlagen und Grenzen
+## Quellcode und Tests
 
-Die stationäre Rechnung verbindet die Energie- und Druckbilanz des Rohrnetzes mit der Wärmeabgabe der Verbraucher. Sie berücksichtigt unter anderem Rohrreibung nach Darcy-Weisbach und Colebrook-White, Einzelwiderstände sowie bei Einrohrringen Rückmischung und Teilströme.
+Die [Windows-Anwendung in Rust](desktop/) und der [Browser-Rechenkern in JavaScript](hydraulik/) sind eigenständige Programme. Die [Release-Seite](https://github.com/falcowitschel-byte/DBR/releases) enthält fertige Downloads. GitHubs automatisch erzeugte Quellcode-Archive enthalten keine EXE-Dateien.
 
-Für Heizkörper nutzt die Rechnung die logarithmische Übertemperatur und Bezüge zu DIN EN 442-2 und VDI 3805 Blatt 6. Für Flächen nutzt sie eingegebene Leistungsdaten, Kennfelder oder die umgesetzten Sonderfälle nach DIN EN 1264-2 und -5. Die [Quellen und Rechenproben](QUELLEN.md) dokumentieren Vergleichswerte, Abweichungen und Grenzen der einzelnen Verfahren.
+### DBR für Windows bauen
 
-**Die Ergebnisse dienen der Gegenrechnung.** Eine vollständige Auslegung nach DIN EN 1264-3 ist nicht enthalten. Flächenleistung und zulässige Oberflächentemperatur müssen belegt werden. Eine mittlere Oberflächentemperatur sagt nichts Sicheres über örtliche Spitzen aus. Reales Regelverhalten und Vorlaufschutz sind gesondert zu prüfen. Das Ergebnis ist keine Freigabe für Montage oder Einstellung.
+Unter Windows mit Rust (Edition 2024, getestet mit Rust 1.99.1 beim Cross-Build) und passender C/C++-Toolchain im Verzeichnis `desktop` ausführen.
 
-## Speichern, öffnen und drucken
+```cmd
+cargo build --locked --release
+target\release\danbasic8.exe gui
+target\release\danbasic8.exe --help
+```
 
-Die Anwendung rechnet lokal. Projektdateien bleiben auf deinem Rechner. Über **Speichern** wählst du, was du behalten möchtest.
+Der Cargo-Build erzeugt ein gemeinsames Programm. Die ausgelieferten Varianten verwenden unterschiedliche Windows-Subsysteme für Fenster und Konsole. Für den Kern ohne Oberfläche genügt `cargo build --locked --no-default-features`. Der vollständige Testlauf mit `cargo test --locked --no-default-features` benötigt zusätzliche lokale Vergleichsprojekte, Referenzdaten und Kataloge. Ohne diese Dateien schlagen datenabhängige Tests fehl.
 
-- **Eingabe als JSON** speichert eine Anlage zur Weiterarbeit. Bei unvollständigen Eingaben steht **Entwurf als JSON** zur Verfügung.
-- **Prüfbericht als JSON** enthält zusätzlich Rechenwerte, Hinweise und berechnete Varianten. **Datei öffnen** übernimmt die Eingaben für eine neue Rechnung.
-- **Tabellen als CSV** exportiert einzelne Tabellen für die Tabellenkalkulation. Über **Drucken** kannst du im Druckdialog auch „Als PDF speichern“ wählen, sofern dein Browser das anbietet.
-- **Datei öffnen** liest auch unterstützte CAB-Dateien mit der Endung `.eafb`. Prüfe übernommene Daten auf Vollständigkeit. Es erfolgt keine automatische Rückübertragung an EAF oder CAB.
-
-Herstellerkataloge, Projektdateien und ein DanBasic-Import gehören nicht zum Download.
-
----
-
-## Für Entwickler
+### Heizungsprüfer für den Browser
 
 Browser und Kommandozeile verwenden denselben JavaScript-Rechenkern. Die folgenden Schritte brauchst du nur, wenn du den Quellcode selbst bauen oder testen möchtest.
 
-### Selbst bauen
+#### Selbst bauen
 
 Node.js 24 oder neuer und npm verwenden. Python wird nicht benötigt. Unter Windows die Eingabeaufforderung (cmd) nutzen, die PowerShell kennt die Umleitung mit `<` nicht. Im Stammverzeichnis ausführen.
 
@@ -96,7 +79,7 @@ npm run build
 
 `Heizungspruefer.html` wird dabei neu erzeugt. `node bau_ui.cjs --check` prüft, ob die Datei zum Quellstand passt.
 
-### Gegenrechnung
+#### Gegenrechnung
 
 ```sh
 node netz.mjs --alle
@@ -107,7 +90,7 @@ node netz.mjs --cab < gebaeude.eafb
 
 Eigene Netze verwenden `eaf.dbr.rohrnetz/1`. Der CAB-Adapter liest `efd.gebaeude/3` mit Netzplan 1. Raumlasten aus dem Abgleich gelten als Eingaben. Fehlende Rohrwege und Druckquellen müssen separat ermittelt werden. Zur Auswertung Eingabestand, Einheiten, Vergleichsverfahren und Abweichungen protokollieren.
 
-### Tests
+#### Tests
 
 - `npm test` baut die Oberfläche und führt die Modultests aus. Ohne lokale Prüfmittel werden zwei Integrationstests übersprungen.
 - Für alle 93 Tests zusätzlich `DBR_BERICHT` auf das private Berichtsverzeichnis und `DBR_WASM` auf das geprüfte HYNET-Modul setzen.
